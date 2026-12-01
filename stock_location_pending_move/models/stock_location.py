@@ -23,8 +23,7 @@ class StockLocation(models.Model):
         "stock.move.line",
         "location_dest_id",
         domain=PENDING_MOVE_DOMAIN,
-        help="Technical field: the pending incoming "
-        "stock move lines for the location",
+        help="Technical field: the pending incoming stock move lines for the location",
     )
     pending_out_move_ids = fields.One2many(
         "stock.move",
@@ -36,8 +35,7 @@ class StockLocation(models.Model):
         "stock.move.line",
         "location_id",
         domain=PENDING_MOVE_DOMAIN,
-        help="Technical field: the pending outgoing "
-        "stock move lines for the location",
+        help="Technical field: the pending outgoing stock move lines for the location",
     )
 
     def action_show_pending_stock_move_lines(self):
