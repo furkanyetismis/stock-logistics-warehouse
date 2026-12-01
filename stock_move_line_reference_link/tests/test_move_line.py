@@ -26,7 +26,7 @@ class TestStockMoveLine(BaseCommon):
                 "location_dest_id": cls.stock_location.id,
                 "partner_id": cls.partner.id,
                 "picking_type_id": cls.picking_type.id,
-                "move_ids_without_package": [
+                "move_ids": [
                     Command.create(
                         {
                             "name": "Test Move",
@@ -48,7 +48,7 @@ class TestStockMoveLine(BaseCommon):
         )
 
     def test_linked_reference_with_picking(self):
-        move_line = self.picking.move_ids_without_package.move_line_ids
+        move_line = self.picking.move_ids.move_line_ids
         self.assertEqual(
             move_line.linked_reference,
             self.picking,
@@ -56,7 +56,7 @@ class TestStockMoveLine(BaseCommon):
         )
 
     def test_linked_reference_with_move(self):
-        move = self.picking.move_ids_without_package
+        move = self.picking.move_ids
         move_line = move.move_line_ids
         move.picking_id = False
         self.assertEqual(
@@ -66,7 +66,7 @@ class TestStockMoveLine(BaseCommon):
         )
 
     def test_linked_reference_no_reference(self):
-        move_line = self.picking.move_ids_without_package.move_line_ids
+        move_line = self.picking.move_ids.move_line_ids
         move_line.move_id = False
         self.assertFalse(
             move_line.linked_reference,
