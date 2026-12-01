@@ -28,7 +28,7 @@ class TestStockInventoryUser(TransactionCase):
                 "email": "example@yourcompany.com",
                 "company_id": cls.company.id,
                 "company_ids": [Command.link(cls.company.id)],
-                "groups_id": [Command.set(cls.grp_stock_manager.ids)],
+                "group_ids": [Command.set(cls.grp_stock_manager.ids)],
             }
         )
         cls.user = cls.res_users_model.create(
@@ -38,7 +38,7 @@ class TestStockInventoryUser(TransactionCase):
                 "email": "example@yourcompany.com",
                 "company_id": cls.company.id,
                 "company_ids": [Command.link(cls.company.id)],
-                "groups_id": [Command.set(cls.grp_stock_user.ids)],
+                "group_ids": [Command.set(cls.grp_stock_user.ids)],
             }
         )
         cls.user_2 = cls.res_users_model.create(
@@ -48,7 +48,7 @@ class TestStockInventoryUser(TransactionCase):
                 "email": "example@yourcompany.com",
                 "company_id": cls.company.id,
                 "company_ids": [Command.link(cls.company.id)],
-                "groups_id": [Command.set(cls.grp_stock_user.ids)],
+                "group_ids": [Command.set(cls.grp_stock_user.ids)],
             }
         )
 
